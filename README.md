@@ -61,11 +61,30 @@ Copy-Item -Recurse -Force .\skills\web-gemini-paper-copilot\* "$HOME\.orca\bots\
 
 随后打开 `~/.orca/bots/<bot-folder>/SOUL.md`，把显示名称 `<Bot Name>` 以及占位符 `<研究方向/领域>`、`<目标论文类型>` 替换为你的实际信息（`<Bot Name>` 是 Bot 对话中的显示名称，可以与目录名 `<bot-folder>` 不同）。
 
-### 3. 在 Orca 内置浏览器登录网页版 Gemini
+### 3. 在 Orca 内置浏览器中打开并登录网页版 Gemini
 
-1. 在 Orca 中打开内置浏览器，访问 `https://gemini.google.com`。
-2. 手动完成 Google 账号登录（以及可能出现的人机验证）。
-3. 进入你的论文项目目录，即可让该 Bot 按照三阶段工作流开始协同写作。
+> **使用哪个浏览器？**
+> 本模板使用的是 **Orca 客户端自带的内置浏览器标签页**，**不是**系统外部独立安装的 Chrome / Edge / Safari，也**不需要**单独的桌面端 Gemini App。
+> 原因：Bot 通过 `orca tab` / `orca snapshot` 等内置浏览器命令直接与网页交互，跨平台开箱即用，不依赖系统级桌面窗口控制权限，也不会被外部安全软件拦截。
+>
+> **需要去 Orca 设置里配 Google Cloud / Google 连接吗？**
+> **不需要。** Orca 里的 Google 连接器是给 Gmail / 日历 / Drive 用的；使用本模板只需在内置浏览器里登录 `gemini.google.com` 即可。
+
+**登录步骤：**
+
+1. **打开页面（任选一种）**：
+   - **方式 A（推荐）**：启动 Bot 后直接在聊天框说「帮我在右侧打开 `https://gemini.google.com`」，Bot 会自动在对话旁分屏新建内置浏览器标签页并切换聚焦。
+   - **方式 B（手动）**：在 Orca 界面中手动新建一个内置浏览器标签页，访问 `https://gemini.google.com`。
+2. **手动登录账号**：在页面中登录你的 Google 账号（支持普通版及 Google One / Gemini 会员账号，如 Gemini Pro / Neon），如遇两步验证或人机校验请亲自完成。
+3. **保持登录态与标签页**：登录态会保存在 Orca 内置浏览器会话（profile）中，写作期间保留该标签页即可（若误关，下次让 Bot 重新打开仍会沿用已登录状态）。
+
+### 4. 开始第一次协作（对话示例）
+
+进入你的论文项目目录后，可以直接这样开启阶段一：
+
+```text
+请先确认右侧内置浏览器的 https://gemini.google.com 已登录；然后读取我当前项目的文件结构、代码与实验结果，按三阶段工作流先整理背景，发给网页版 Gemini 生成论文大纲与行文逻辑。
+```
 
 ---
 
@@ -108,8 +127,9 @@ orca-web-gemini-paper-copilot/
 
 ## 常见问题（Troubleshooting）
 
+- **环境支持**：确保已在 Orca 中使用**内置浏览器**打开 `https://gemini.google.com`（若在外部 Chrome/Edge 登录，Bot 无法通过 Orca 内置浏览器会话接管）。
 - **网页版提示重新登录或人机验证**：Bot 会在发现登录失效或验证弹窗时暂停，请直接在 Orca 内置浏览器对应标签页中手动完成登录/验证后继续。
-- **润色结果被截断或混入多余说明**：将单次发送字数缩减至 1–2 段，并确认未删改 `prompts/stage3-polish.md` 中的强约束段落。
+- **润色结果被截断或混入多余说明**：将单次发送字数缩减至 1–2 段，并确认未删改 `skills/web-gemini-paper-copilot/prompts/stage3-polish.md` 中的强约束段落。
 
 ---
 

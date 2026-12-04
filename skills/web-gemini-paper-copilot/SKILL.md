@@ -16,11 +16,12 @@ Coordinate **Web Gemini** (high-quality long-context prose & academic polish ins
 
 ## Prerequisites
 
-1. **Orca Built-in Browser**:
+1. **Orca Built-in Browser (NOT external Chrome/Edge or standalone Gemini desktop app)**:
    - Load the `orca-cli` skill (or run `orca skills get orca-cli` / `orca browser --help`) before calling browser commands so you use the exact subcommands supported by the installed Orca version.
-2. **Manual Login to Web Gemini**:
-   - Ensure the user has opened `https://gemini.google.com` in Orca's built-in browser and signed in manually.
-   - **Never** automate login credentials, bypass CAPTCHAs, or work around anti-bot/human-verification gates. If Gemini asks for login or verification, stop and ask the user to complete it in the browser.
+   - If the user has not opened `https://gemini.google.com` yet, open a tab beside the chat (`orca tab create --url https://gemini.google.com --split right`) and focus it so they can sign in there.
+2. **Manual Login to Web Gemini (No Google Cloud API Setup Needed)**:
+   - Ensure the user has signed in manually inside Orca's built-in browser at `https://gemini.google.com` (standard or Google One / Gemini Pro / Neon membership). Do NOT send them through Google Cloud OAuth setup (that is only for Gmail/Calendar/Drive).
+   - **Never** automate login credentials, bypass CAPTCHAs, or work around anti-bot/human-verification gates. If Gemini asks for login or verification, focus the tab and ask the user to complete it in the browser.
 3. **Local Project Workspace**:
    - Access to the paper source (`.tex`, `.md`, etc.), experiment code, logs/metrics, and figure scripts.
    - Never send `.env` files, API keys, passwords, or unrelated private paths to the browser.
